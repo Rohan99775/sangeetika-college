@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #fdfbf7;
+  --sandstone: #f5efe6;
+  --parchment: #fffdf9;
+  --maroon: #7a1c1c;
+  --maroon-dark: #5c1313;
+  --maroon-soft: #f7ebeb;
+  --gold: #c59b27;
+  --gold-deep: #967111;
+  --gold-soft: #f6ecd2;
+  --charcoal: #1e1b18;
+  --charcoal-muted: #564d44;
+  --border-warm: #e6dac4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-sandstone: var(--sandstone);
+  --color-parchment: var(--parchment);
+  --color-maroon: var(--maroon);
+  --color-maroon-dark: var(--maroon-dark);
+  --color-maroon-soft: var(--maroon-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-muted: var(--charcoal-muted);
+  --color-border-warm: var(--border-warm);
+  --font-serif-hi: var(--font-noto-serif-devanagari);
+  --font-serif-en: var(--font-playfair-display);
+  --font-sans-hi: var(--font-noto-sans-devanagari);
+  --font-sans-en: var(--font-plus-jakarta-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--charcoal);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-noto-sans-devanagari), var(--font-plus-jakarta-sans),
+    system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+html[data-lang="en"] body {
+  font-family: var(--font-plus-jakarta-sans), var(--font-noto-sans-devanagari),
+    system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-noto-serif-devanagari), var(--font-playfair-display),
+    Georgia, serif;
+}
+
+html[data-lang="en"] .font-display {
+  font-family: var(--font-playfair-display), var(--font-noto-serif-devanagari),
+    Georgia, serif;
+}
+
+/* Subtle sandstone paper grain overlay */
+.bg-classical-paper {
+  background-color: var(--ivory);
+  background-image: radial-gradient(
+      circle at 12% 14%,
+      rgba(197, 155, 39, 0.08) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(122, 28, 28, 0.06) 0%,
+      transparent 45%
+    );
+}
+
+.bg-sandstone-subtle {
+  background-color: var(--sandstone);
+  background-image: linear-gradient(
+    180deg,
+    rgba(253, 251, 247, 0.55) 0%,
+    rgba(245, 239, 230, 1) 18%,
+    rgba(245, 239, 230, 1) 82%,
+    rgba(253, 251, 247, 0.55) 100%
+  );
+}
+
+.royal-card {
+  background-color: var(--parchment);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 8px 30px -16px rgba(30, 27, 24, 0.12);
+}
+
+.royal-card-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.royal-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(197, 155, 39, 0.7);
+  box-shadow: 0 18px 38px -18px rgba(122, 28, 28, 0.18);
+}
+
+/* Ornamental gold top hairline */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 155, 39, 0.55) 25%,
+    rgba(122, 28, 28, 0.65) 50%,
+    rgba(197, 155, 39, 0.55) 75%,
+    transparent 100%
+  );
+}
+
+::selection {
+  background-color: rgba(197, 155, 39, 0.28);
+  color: var(--charcoal);
 }
